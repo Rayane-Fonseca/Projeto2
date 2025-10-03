@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" href="https://icons.iconarchive.com/icons/github/octicons/128/play-16-icon.png" width="128" height="128" type="image/x-icon">
+  <title>Starming - Infos</title>
+  <style>
+    :root {
+      --red: #af1212;
+      --gray-light: #e4e8ea;
+      --gray-dark: #555;
+      --font-family: 'Arial', sans-serif;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+  }
+
+    body {
+      font-family: var(--font-family);
+      background: url('assets/StarStreaming\ \(1\).png') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--gray-dark);
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0 4rem;
+    }
+
+
+    .container {
+      width: 1950px;
+      border: 1px solid #ddd;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+    header {
+      background-color: var(--red);
+      padding: 1rem 1.5rem;
+      height: 110px;
+      position: relative;
+      color: white;
+      border-bottom-left-radius: 1.4rem;
+      border-bottom-right-radius: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .profile-pic {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid white;
+      object-fit: cover;
+    }
+    .header-text {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .film-icon {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.5rem;
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+      pointer-events: none;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Film_roll_icon.svg/120px-Film_roll_icon.svg.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+    main {
+      padding: 1.2rem 1.5rem;
+    }
+    h2 {
+      color: #1e7377;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .info-row {
+      background: var(--gray-light);
+      border-radius: 20px;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray-dark);
+    }
+    .info-label {
+      font-weight: 600;
+      color: var(--red);
+      min-width: 60px;
+    }
+    .info-value {
+      background-color: white;
+      border-radius: 12px;
+      padding: 0.3rem 0.8rem;
+      color: #333;
+      flex-grow: 1;
+    }
+    .info-twin {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    nav.bottom-menu {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1950px;
+      background-color: var(--red);
+      padding: 0.6rem 0;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+    }
+    nav.bottom-menu span {
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="profile-pic" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Daisy" />
+      <div>
+        <div class="header-text">Meu perfil</div>
+      </div>
+      <div class="film-icon"></div>
+    </header>
+    <main>
+      <h2>Suas informações</h2>
+      <div class="info-row">
+        <span class="info-label">Nome:</span>
+        <span class="info-value">Daisy De Oliveira</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">CPF:</span>
+        <span class="info-value">859.965.123.71</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email:</span>
+        <span class="info-value">Daisy.oliveira@gmail.com</span>
+      </div>
+      <div class="info-twin">
+        <div class="info-row" style="flex-grow:1;">
+          <span class="info-label">Sexo:</span>
+          <span class="info-value" style="max-width: 50px;">F</span>
+        </div>
+        <div class="info-row" style="flex-grow: 2;">
+          <span class="info-label">CEP:</span>
+          <span class="info-value">13215-590</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Endereço:</span>
+        <span class="info-value">Rua do Bom Sucesso</span>
+      </div>
+      <div class="info-twin">
+        <div class="info-row" style="flex-grow:1;">
+          <span class="info-label">Cidade:</span>
+          <span class="info-value" style="max-width: 120px;">Jundiaí</span>
+        </div>
+        <div class="info-row" style="flex-grow: 1;">
+          <span class="info-label">Estado:</span>
+          <span class="info-value" style="max-width: 50px;">SP</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Telefone:</span>
+        <span class="info-value">(11) 9987 - 7436</span>
+      </div>
+    </main>
+    <nav class="bottom-menu" aria-label="Menu inferior">
+      <span title="Notificações">🔔</span>
+      <span title="Favoritos">❤️</span>
+      <span title="Mais opções">☰</span>
+    </nav>
+  </div>
+  
+</body>
+</html>

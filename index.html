@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://icons.iconarchive.com/icons/github/octicons/128/play-16-icon.png" width="128" height="128" type="image/x-icon">
+    <title>Starming</title>
+</head>
+<body>
+
+    <div class="container">
+        <div class="formulario-login">
+            <h1 class="titulo-login">Login</h1>
+
+            <form id="formulariologin" class="formulario">
+                <div class="grupo-input">
+                    <i class="fas fa-user icone-input"></i> <!-- i: italico -->
+                    <input type="text" id="usuario" placeholder="Usuário" required>
+                </div>
+
+                <div class="grupo-input">
+                    <i class="fas fa-lock icone-input"></i>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                </div>
+
+                <div class="opcoes-formulario">
+                    <label class="lembre-me">
+                        <input type="checkbox" id="lembreMe">
+                        <span class="marca-check"></span>
+                        Lembre-me
+                    </label>
+
+                    <a href="#" class="esqueceu-senha">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="botao-login">ENTRAR</button>
+            </form>
+
+            <div class="secao-cadastro">
+                <p class="texto-cadastrado">
+                    Não tem uma conta? <span class="botao-cadastrar">Cadastre-se</Cadastre-se></span>
+                </p>
+            </div>
+
+        </div>
+
+    <div class="sobreposicao"></div>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+</html>

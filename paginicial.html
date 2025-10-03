@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" href="https://icons.iconarchive.com/icons/github/octicons/128/play-16-icon.png" width="128" height="128" type="image/x-icon">
+  <title>Starming - Busca</title>
+  <style>
+    :root {
+      --red: #af1212;
+      --gray-light: #e4e8ea;
+      --gray-text: #2f535d;
+      --font-family: 'Arial', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background: #fff;
+      color: var(--gray-text);
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0 4rem;
+    }
+    .container {
+      width: 1950px;
+      border: 1px solid #ddd;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      background: #fff;
+    }
+    header {
+      background-color: var(--red);
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      height: 110px;
+      border-bottom-left-radius: 1.4rem;
+      border-bottom-right-radius: 1.4rem;
+    }
+    .profile-pic {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+    .welcome-text {
+      font-size: 1.1rem;
+      font-weight: bold;
+      max-width: 180px;
+      line-height: 1.3;
+    }
+    .film-icon {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.5rem;
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+      pointer-events: none;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Film_roll_icon.svg/120px-Film_roll_icon.svg.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+    .search-bar {
+      margin: 1rem 1.5rem;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 0.5rem 2.5rem 0.5rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .search-bar::before {
+      content: '🔍';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: #bbb;
+    }
+    .recommendation-title {
+      margin: 0 1.5rem;
+      color: var(--red);
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+    .film-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0 1.2rem 1.5rem;
+      min-height: 200px;
+    }
+    .film-item {
+      background: var(--gray-light);
+      border-radius: 12px;
+      padding: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .film-poster {
+      width: 60px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 0.6rem;
+      box-shadow: 0 0 4px rgba(0,0,0,0.2);
+    }
+    .film-info {
+      flex-grow: 1;
+    }
+    .film-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--red);
+      margin-bottom: 0.1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .film-title:hover {
+      text-decoration: underline;
+    }
+    .film-genre {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    .dots-menu {
+      color: var(--red);
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    nav.bottom-menu {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1950px;
+      background-color: var(--red);
+      padding: 0.6rem 0;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+    }
+    nav.bottom-menu span {
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <img class="profile-pic" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Daisy" />
+    <div class="welcome-text">
+      Seja bem-vinda,<br />Daisy!
+    </div>
+    <div class="film-icon"></div>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Encontre seu filme favorito" />
+  </div>
+
+  <div class="recommendation-title">
+    Baseado no seu gosto:
+  </div>
+
+  <div class="film-list" id="baseado-list">
+    <!-- Filmes estáticos aqui -->
+  </div>
+
+  <nav class="bottom-menu" aria-label="Menu inferior">
+    <span title="Notificações">🔔</span>
+    <span title="Favoritos">❤️</span>
+    <span id="btnMaisOpcoes" title="Mais opções" style="cursor:pointer;">☰</span>
+
+  </nav>
+</div>
+
+<script>
+  // Lista de filmes estáticos
+const filmesBaseado = [
+  {
+    titulo: "La La Land",
+    genero: "Musical/Romance",
+    poster: "assets/La La Land.webp"
+  },
+  {
+    titulo: "Adoráveis Mulheres",
+    genero: "Romance/Drama",
+    poster: "assets/Adoravéis Mulheres.webp"
+  },
+  {
+    titulo: "Nosferatu",
+    genero: "Terror/Mistério",
+    poster: "assets/nosferatu.jpg"
+  },
+  {
+    titulo: "Romeu e Julieta",
+    genero: "Romance/Drama",
+    poster: "assets/Romeu e Julieta.jpg"
+  }
+];
+
+  const containerBaseado = document.getElementById('baseado-list');
+
+  filmesBaseado.forEach(filme => {
+    const div = document.createElement('div');
+    div.classList.add('film-item');
+
+    const img = document.createElement('img');
+    img.classList.add('film-poster');
+    img.src = filme.poster;
+    img.alt = filme.titulo;
+
+    const info = document.createElement('div');
+    info.classList.add('film-info');
+
+    const titulo = document.createElement('a');
+    titulo.classList.add('film-title');
+    titulo.href = "#";
+    titulo.textContent = filme.titulo;
+
+    const genero = document.createElement('div');
+    genero.classList.add('film-genre');
+    genero.textContent = filme.genero;
+
+    info.appendChild(titulo);
+    info.appendChild(genero);
+
+    const menu = document.createElement('div');
+    menu.classList.add('dots-menu');
+    menu.textContent = "•••";
+
+    div.appendChild(img);
+    div.appendChild(info);
+    div.appendChild(menu);
+
+    containerBaseado.appendChild(div);
+  });
+
+document.getElementById('btnMaisOpcoes').addEventListener('click', function() {
+window.location.href = 'paginfos.html'; // substitua pelo nome da sua página
+});
+</script>
+</body>
+</html>
+
